@@ -1,16 +1,16 @@
 ﻿using GymManagementSystem.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using System.Reflection;
 
 namespace GymManagementSystem.Data
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server =.; Database=GymDbOnLine; Trusted_Connection=True; TrustServerCertificate=True");
+            
         }
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
