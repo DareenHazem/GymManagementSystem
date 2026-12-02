@@ -8,5 +8,6 @@ namespace GymManagementSystem.Repository.Contract
         Task<IEnumerable<Plan>> GetAllAsync(CancellationToken cancellationToken = default);
 
         Task<Plan?> GetByIdAsync(int id, CancellationToken cancellationToken);
+        Task<int> UpdateAsync(CancellationToken cancellationToken);
     }
 }

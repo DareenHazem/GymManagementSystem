@@ -4,6 +4,8 @@ using GymManagementSystem.Repository;
 using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.Repositriy.Contract;
 using GymManagementSystem.Repositriy;
+using GymManagementSystem.Services.Contract;
+using GymManagementSystem.Services;
 
 namespace GymManagementSystem
 {
@@ -17,6 +19,7 @@ namespace GymManagementSystem
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IPlanRepository,PlanRepository >();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService,PlanServices>();
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
