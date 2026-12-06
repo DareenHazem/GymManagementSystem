@@ -45,9 +45,8 @@ namespace GymManagementSystem.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("Varchar");
 
-                    b.Property<string>("Gender")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Gender")
+                        .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -240,9 +239,8 @@ namespace GymManagementSystem.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("Varchar");
 
-                    b.Property<string>("Gender")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Gender")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("HireDate")
                         .HasColumnType("datetime2");

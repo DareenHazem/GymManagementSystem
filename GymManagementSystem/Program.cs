@@ -6,6 +6,7 @@ using GymManagementSystem.Repositriy.Contract;
 using GymManagementSystem.Repositriy;
 using GymManagementSystem.Services.Contract;
 using GymManagementSystem.Services;
+using GymManagementSystem.Profiles;
 
 namespace GymManagementSystem
 {
@@ -20,6 +21,18 @@ namespace GymManagementSystem
             builder.Services.AddScoped<IPlanRepository,PlanRepository >();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IPlanService,PlanServices>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(mapper => mapper.AddProfile(profile: new MappingProfile()));
+            #region AutoMapper
+            // 2. Register multiple Mapping Profiles at once by passing multiple Profile objects to AddProfiles.
+            //builder.Services.AddAutoMapper(mapper => mapper.AddProfiles([new MappingProfile(),..,..]));
+
+            // In older versions (up to AutoMapper 14), we could pass the Assembly directly.
+            // Starting from AutoMapper 15, a configuration action is required, so we pass an empty one.
+            // AutoMapper then scans the specified Assembly and automatically discovers all classes inheriting from Profile.
+            //builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile).Assembly);
+            #endregion
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));

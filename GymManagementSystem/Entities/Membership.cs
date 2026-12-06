@@ -5,7 +5,7 @@
         public DateTime StartDate { get; set; } // Attribute on Relationship
         public DateTime EndDate { get; set; } // Attribute on Relationship
 
-        public String Status => StartDate > DateTime.Now ? "Upcoming" : EndDate > DateTime.Now ? "Active" : "Expired";
+        public String Status => StartDate > DateTime.UtcNow ? "Upcoming" : EndDate > DateTime.UtcNow ? "Active" : "Expired";
 
         //Property Navigation (1 Member M Memberships)
         public Member Member { get; set; } = default!;

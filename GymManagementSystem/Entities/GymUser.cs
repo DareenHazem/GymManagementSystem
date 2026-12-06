@@ -1,4 +1,6 @@
-﻿namespace GymManagementSystem.Entities
+﻿using GymManagementSystem.Entities.Enum;
+
+namespace GymManagementSystem.Entities
 {
     public abstract class GymUser:BaseEntity
     {
@@ -7,6 +9,6 @@
         public string Phone { get; set; } = default!;
         public Address Address { get; set; } = default!;
         public DateTime DOB { get; set; }
-        public string Gender { get; set; } = default!;
+        public Gender Gender { get; set; } = default!;
     }
 }
