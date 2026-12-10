@@ -1,18 +1,20 @@
 using GymManagementSystem.Data;
-using GymManagementSystem.Repository.Contract;
-using GymManagementSystem.Repository;
-using Microsoft.EntityFrameworkCore;
-using GymManagementSystem.Repositriy.Contract;
-using GymManagementSystem.Repositriy;
-using GymManagementSystem.Services.Contract;
-using GymManagementSystem.Services;
+using GymManagementSystem.DataSeeding;
+using GymManagementSystem.Extensions;
 using GymManagementSystem.Profiles;
+using GymManagementSystem.Repository;
+using GymManagementSystem.Repository.Contract;
+using GymManagementSystem.Repositriy;
+using GymManagementSystem.Repositriy.Contract;
+using GymManagementSystem.Services;
+using GymManagementSystem.Services.Contract;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -42,6 +44,7 @@ namespace GymManagementSystem
 
 
             var app = builder.Build();
+            await app.MigrateAndSeedAsync(); //
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

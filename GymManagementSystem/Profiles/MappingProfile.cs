@@ -49,6 +49,29 @@ namespace GymManagementSystem.Profiles
              .ForMember(dest => dest.MembershipEndDate, options => options.MapFrom(src => src.MemberSubscribitions.Any() ? src.MemberSubscribitions.Select(ms => ms.StartDate).First().ToShortDateString() : null))
              .ForMember(dest => dest.MembershipStatus, options => options.MapFrom(src => src.MemberSubscribitions.Any() ? src.MemberSubscribitions.Select(ms => ms.EndDate).First().ToShortDateString() : null))
              .ForMember(dest => dest.PlanName, options => options.MapFrom(src => src.MemberSubscribitions.Select(ms => ms.Plan.Name).FirstOrDefault()));
+
+
+            CreateMap<CreateMemberViewModel, Member>()
+                .ForMember(dest => dest.Address, options => options.MapFrom(src => new Address
+                {
+                    BuildingNumber= src.BuildingNumber,
+                    City= src.City,
+                    Street= src.Street,
+                }));
+
+            CreateMap<Member, UpdateMemberViewModel>()
+                .ForMember(dest => dest.BuildingNumber, options => options.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(dest => dest.Street, options => options.MapFrom(src => src.Address.Street))
+                .ForMember(dest => dest.City, options => options.MapFrom(src => src.Address.City));
+
+
+            CreateMap<UpdateMemberViewModel, Member>()
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address.City = src.City;
+                    dest.Address.BuildingNumber = src.BuildingNumber;
+                    dest.Address.Street = src.Street;
+                });
         }
 
     }
