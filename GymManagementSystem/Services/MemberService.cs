@@ -14,33 +14,46 @@ namespace GymManagementSystem.Services
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;
         private readonly IMembershipRepository _membership;
+        private readonly IAttachmentService _attachmentService;
 
-        public MemberService(IMemberRepository memberRepository, IMapper mapper, IMembershipRepository membership)
+        public MemberService(IMemberRepository memberRepository, IMapper mapper, IMembershipRepository membership, IAttachmentService attachmentService)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
             _membership = membership;
+            _attachmentService = attachmentService;
         }
 
+        private const string PhotosFolder = "MembersPhoto";
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken cancellationToken = default)
         {
             // must be old enough 16 or more
             bool isOld = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.UtcNow).AddYears(-16);
+            if (!isOld)
+                return false;
 
             //Email and phone must be unique
             if (await _memberRepository.AnyAsync(E => E.Email == model.Email, cancellationToken))
                 return false;
             if( await _memberRepository.AnyAsync(P => P.Phone == model.Phone, cancellationToken))
                 return false;
-            
+
+            // Photo uploading
+            await using var photoInputStream = model.PhotoFile.OpenReadStream();
+            var photo = await _attachmentService.UploadAsync(photoInputStream, model.PhotoFile.FileName, PhotosFolder, cancellationToken);
+            if (string.IsNullOrEmpty(photo))
+                return false;
+
+
             var Member = _mapper.Map<Entities.Member>(model);
+            Member.Photo = photo;
             var result = await _memberRepository.AddAsync(Member, cancellationToken);
             return result>0;
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken cancellationToken = default)
         {
-            var Members = await _memberRepository.GetAllMemberAsync(cancellationToken);
+            var Members = await _memberRepository.GetAllAsync(cancellationToken);
 
             //return Members.Select(M => new MemberViewModel
             //{
@@ -88,7 +101,7 @@ namespace GymManagementSystem.Services
             // Because we update the obj not creating a new one
             var updated= _mapper.Map(model,member);
             member.UpdatedAt = DateTime.UtcNow;
-            var result = await _memberRepository.UpdateMemberAsync(cancellationToken);
+            var result = await _memberRepository.UpdateAsync(cancellationToken);
             return result > 0;
         }
 
@@ -99,7 +112,7 @@ namespace GymManagementSystem.Services
             if (member is null)
                 return false;
             //Has active or Memberships 
-           if(await _membership.AnyAsync(ms => ms.Id == id && ms.EndDate > DateTime.UtcNow, cancellationToken))
+           if(await _membership.AnyAsync(ms => ms.MemberId == id && ms.EndDate > DateTime.UtcNow, cancellationToken))
                 return false;
 
             var result = await _memberRepository.DeleteAsync(member, cancellationToken);

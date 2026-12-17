@@ -1,10 +1,14 @@
 ﻿using GymManagementSystem.Entities;
+using GymManagementSystem.Repository.Contract;
+using GymManagementSystem.ViewModels.MembershipViewModels;
 using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositriy.Contract
 {
-    public interface IMembershipRepository
+    public interface IMembershipRepository:IGenericRepository<Membership>
     {
-        Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken cancellationToken);
+        Task<IEnumerable<Membership>> GetAllMembershipsWithPlanAndMemberAsync(CancellationToken cancellationToken = default);
+        Task<DateTime?> GetLatestMembershipEndDate(int memberId,CancellationToken cancellationToken = default);
+
     }
 }

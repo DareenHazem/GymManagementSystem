@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using GymManagementSystem.Entities;
+using GymManagementSystem.ViewModels.MembershipViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
+using GymManagementSystem.ViewModels.PlanViewModels;
 using Microsoft.Extensions.Options;
 
 namespace GymManagementSystem.Profiles
@@ -10,7 +12,7 @@ namespace GymManagementSystem.Profiles
         public MappingProfile()
         {
             MemberMapper();
-
+            MembershipMapper();
         }
 
         private void MemberMapper()
@@ -74,5 +76,11 @@ namespace GymManagementSystem.Profiles
                 });
         }
 
+        private void MembershipMapper()
+        {
+            CreateMap<Membership, MembershipViewModel>();
+            CreateMap <Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+        }
     }
 }

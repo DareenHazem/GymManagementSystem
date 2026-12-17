@@ -71,7 +71,7 @@ namespace GymManagementSystem.Controllers
             if (UpdateMember == null)
             {
                 TempData["ErrorMessage"] = "Member not found";
-                RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index));
             }
             return View(UpdateMember);
         }
@@ -103,7 +103,7 @@ namespace GymManagementSystem.Controllers
             if(MemberDetails is null)
             {
                 TempData["ErrorMessage"] = "Member not found";
-                RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index));
             }
             return View(MemberDetails);
         }

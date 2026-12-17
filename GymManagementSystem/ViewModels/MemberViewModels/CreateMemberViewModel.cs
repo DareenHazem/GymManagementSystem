@@ -6,6 +6,11 @@ namespace GymManagementSystem.ViewModels.MemberViewModels
 {
     public class CreateMemberViewModel
     {
+
+        [Required(ErrorMessage = "Profile Photo is required")]
+        [Display(Name = "Profile Photo")]
+        public IFormFile PhotoFile { get; set; } = default!;
+
         [Required(ErrorMessage ="Name is required")]
         [StringLength(50, MinimumLength =2 , ErrorMessage ="Name must be between 2 and 50")]
         [RegularExpression(@"^[a-zA-Z ]+$", ErrorMessage="Name must be letters and spaces only")]
@@ -18,7 +23,7 @@ namespace GymManagementSystem.ViewModels.MemberViewModels
 
         [Required(ErrorMessage = "Phone is required")]
         [DataType(DataType.PhoneNumber)]
-        [RegularExpression(@"(010|011|012|0115)\d{8}$")]
+        [RegularExpression(@"^(010|011|012|015)\d{8}$")]
         public string Phone { get; set; } = default!;
 
         [Required(ErrorMessage = "Date of Birth is required")]

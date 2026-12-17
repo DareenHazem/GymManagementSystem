@@ -19,7 +19,7 @@ namespace GymManagementSystem.Services
         public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken cancellationToken)
         {
             //var plans = await dbcontext.Plans.ToListAsync(); // Select * From table plans
-            var plans = await _planRepository.GetAllAsync(cancellationToken);
+            var plans = await _planRepository.GetAllAsync(cancellationToken: cancellationToken);
             foreach (var p in plans)
             {
                 Console.WriteLine($"{p.Name} - {p.IsActive}");
